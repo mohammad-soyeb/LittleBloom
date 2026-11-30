@@ -1,0 +1,85 @@
+/* The document is an app frame. Only the selected route can scroll. */
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+.app-shell.parent-space,
+.child-space {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell.parent-space {
+  display: flex;
+}
+
+.parent-space .sidebar {
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.parent-space .main-content {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.page-viewport:focus {
+  outline: none;
+}
+
+.active-page {
+  display: flow-root;
+  padding-bottom: 12px;
+}
+
+.parent-space .topbar,
+.parent-space .page-footer,
+.child-space .child-topbar,
+.child-space .child-footer {
+  flex-shrink: 0;
+}
+
+.child-space .child-main {
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .app-shell.parent-space {
+    flex-direction: column;
+  }
+
+  .parent-space .sidebar {
+    position: relative;
+    inset: auto;
+    flex-shrink: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .parent-space .main-content {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+  }
+}

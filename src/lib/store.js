@@ -1,0 +1,4 @@
+import { createDemoState } from '../model.js';
+const KEY='littlebloom-dashboard-demo-v1';
+export function loadDemo() { try { const s=JSON.parse(localStorage.getItem(KEY)); if(s?.version===1 && typeof s.child?.name==='string' && Number.isInteger(s.child.age) && s.child.age>=3 && s.child.age<=6 && Array.isArray(s.sessions) && s.sessions.every(x=>typeof x.id==='string' && ['letters','numbers','shapes'].includes(x.skillId) && Number.isFinite(Date.parse(x.date)) && Number.isInteger(x.total) && x.total>0 && Number.isInteger(x.correct) && x.correct>=0 && x.correct<=x.total && Number.isFinite(x.minutes) && x.minutes>=0) && ['letters','numbers','shapes'].every(id=>Array.isArray(s.completedLessons?.[id]))) return s; } catch {} return createDemoState(); }
+export function saveDemo(state) { try { localStorage.setItem(KEY,JSON.stringify(state)); return true; } catch { return false; } }
