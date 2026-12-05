@@ -7,6 +7,7 @@ import "./page-navigation.css";
 import "./playful.css";
 import "./theme.css";
 import "./mobile.css";
+import "./refined.css";
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
