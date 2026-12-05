@@ -1,0 +1,30 @@
+LITTLEBLOOM — EASY GITHUB PAGES DEPLOYMENT
+
+IMPORTANT: Upload the FILES INSIDE this folder to the ROOT of your existing
+mohammad-soyeb/LittleBloom GitHub repository. Do NOT upload this ZIP file
+as a single file, and do NOT put the project inside an extra nested folder.
+
+The repository root should contain:
+  package.json
+  package-lock.json
+  index.html
+  vite.config.js
+  src/
+  public/
+  .github/workflows/deploy.yml
+
+STEPS
+1. Extract the ZIP.
+2. Open the extracted project folder.
+3. In your GitHub repository, choose Add file -> Upload files.
+4. Drag the project contents (not the outer folder itself) into the upload area.
+5. Commit directly to the main branch.
+6. Go to Settings -> Pages -> Build and deployment.
+7. Set Source to GitHub Actions.
+8. Go to Actions and wait for "Deploy LittleBloom to GitHub Pages" to succeed.
+9. Open https://mohammad-soyeb.github.io/LittleBloom/
+
+After this, every push to main automatically deploys the site.
+
+If the site still shows a white screen after this deployment, open DevTools
+(F12) -> Network, reload, and share the failed request URL and status code.
