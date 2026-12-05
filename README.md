@@ -25,6 +25,8 @@ If GitHub Pages is already set to **GitHub Actions**, you do not need to change 
 
 Install Node.js 22 or newer, then run `npm ci`, `npm test`, and `npm run build` from the folder containing `package.json`.
 
+- Mobile-friendly: parent pages get a bottom tab bar (Home · Progress · Insights · Activity · Child); child pages keep the Next / answer buttons pinned at the bottom of the screen, with large touch targets, safe-area support for notches, bottom-sheet dialogs and a landscape mode (`src/mobile.css`).
+
 ---
 # LittleBloom · CSE 412
 

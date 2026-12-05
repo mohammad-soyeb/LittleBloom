@@ -6,10 +6,10 @@ import AppFooter from "./AppFooter.jsx";
 import PageViewport from "./PageViewport.jsx";
 
 const navigation = [
-  { to: "/", icon: "grid", label: "Parent dashboard" },
-  { to: "/progress", icon: "chart", label: "Learning progress" },
-  { to: "/insights", icon: "bulb", label: "Practice insights" },
-  { to: "/activity", icon: "clock", label: "Recent activity" },
+  { to: "/", icon: "grid", label: "Parent dashboard", short: "Home" },
+  { to: "/progress", icon: "chart", label: "Learning progress", short: "Progress" },
+  { to: "/insights", icon: "bulb", label: "Practice insights", short: "Insights" },
+  { to: "/activity", icon: "clock", label: "Recent activity", short: "Activity" },
 ];
 
 export default function ParentLayout() {
@@ -54,10 +54,19 @@ export default function ParentLayout() {
               aria-label={item.label}
             >
               <Icon name={item.icon} />
-              {item.label}
+              <span className="nav-label">
+                <span className="long">{item.label}</span>
+                <span className="short">{item.short}</span>
+              </span>
               <span className="nav-dot" />
             </NavLink>
           ))}
+          <NavLink to="/learn" className="nav-item nav-child" aria-label="Child learning">
+            <Icon name="book" />
+            <span className="nav-label">
+              <span className="short">Child</span>
+            </span>
+          </NavLink>
         </nav>
         <div className="sidebar-note">
           <span className="note-spark">✦</span>

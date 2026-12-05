@@ -6,6 +6,7 @@ import "./pages/pages.css";
 import "./page-navigation.css";
 import "./playful.css";
 import "./theme.css";
+import "./mobile.css";
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
