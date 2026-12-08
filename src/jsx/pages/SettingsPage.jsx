@@ -4,6 +4,9 @@ import { useLearning } from "../context/LearningContext.jsx";
 import PageHeading from "../components/PageHeading.jsx";
 import { Dialog, Icon } from "../components/UI.jsx";
 
+import ChildProfiles from "../components/ChildProfiles.jsx";
+import { PinSettings } from "../components/ParentLock.jsx";
+
 export default function SettingsPage() {
   const { resetDemo } = useLearning();
   const [confirming, setConfirming] = useState(false);
@@ -14,6 +17,8 @@ export default function SettingsPage() {
         description="A few practical details about this early preview."
         eyebrow="SETTINGS"
       />
+      <ChildProfiles />
+      <PinSettings />
       <section className="panel settings-page-panel">
         <div className="settings-summary">
           <strong>Device storage</strong>

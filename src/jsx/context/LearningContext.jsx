@@ -6,14 +6,18 @@ import {
   recommendedSkill,
   rewardSummary,
 } from "../../model.js";
-import { emptyState, loadDemo, saveDemo } from "../../lib/store.js";
+import { loadProfiles, saveProfiles } from "../../lib/profiles.js";
+import { emptyState } from "../../lib/store.js";
 
 import { advanceLesson, evaluateAnswer } from "../../data/curriculum.js";
 
 const LearningContext = createContext(null);
 
 export function LearningProvider({ children }) {
-  const [state, setState] = useState(loadDemo);
+  const [data, setData] = useState(loadProfiles);
+  const state = data.list.find((p) => p.id === data.active).state;
+  const setState = (change) =>
+    setData((d) => ({ ...d, list: d.list.map((p) => (p.id === d.active ? { ...p, state: change(p.state) } : p)) }));
   const [days, setDays] = useState(7);
   const [version, setVersionState] = useState(() => {
     try {
@@ -31,8 +35,8 @@ export function LearningProvider({ children }) {
   const [toast, setToast] = useState("");
   const [storageError, setStorageError] = useState(false);
   useEffect(() => {
-    setStorageError(!saveDemo(state));
-  }, [state]);
+    setStorageError(!saveProfiles(data));
+  }, [data]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 4200);
@@ -96,8 +100,24 @@ export function LearningProvider({ children }) {
       setState((s) => advanceLesson(s, lessonId, step, complete));
       if (complete) setToast("Lesson completed. Lovely work!");
     },
+    profiles: data.list.map((p) => ({ id: p.id, ...p.state.child })),
+    activeId: data.active,
+    switchChild(id) {
+      setData((d) => ({ ...d, active: id }));
+    },
+    addChild(name, age) {
+      const id = `c${Date.now()}`;
+      const child = { name, age, avatar: name.slice(0, 1).toUpperCase() };
+      setData((d) => ({ active: id, list: [...d.list, { id, state: emptyState(child) }] }));
+    },
+    removeChild(id) {
+      setData((d) => {
+        const list = d.list.filter((p) => p.id !== id);
+        return list.length ? { list, active: d.active === id ? list[0].id : d.active } : d;
+      });
+    },
     resetDemo() {
-      setState(emptyState(state.child));
+      setState(() => emptyState(state.child));
       setToast("Learning progress has been reset.");
     },
   };

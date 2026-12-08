@@ -1,0 +1,65 @@
+/* Parent font */
+body .parent-space {
+  --font-body: 'Inter', 'Noto Sans Bengali', sans-serif;
+  --font-display: var(--font-body);
+  --d-card: #ffffff;
+  --d-line: #e3e8e7;
+  --d-text: #17211f;
+  --d-muted: #5b6b68;
+}
+:root[data-theme="dark"] body .parent-space {
+  --d-card: #18211f;
+  --d-line: #2c3936;
+  --d-text: #eef4f2;
+  --d-muted: #a3b3af;
+}
+body .parent-space :is(h1, h2, h3, p, span, strong, small, a, button, input, select) {
+  font-family: var(--font-body) !important;
+}
+
+/* Headings */
+body .parent-space h1 {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--d-text) !important;
+}
+body .parent-space .child-banner h2 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--d-text) !important;
+}
+
+/* Cards */
+body .parent-space :is(.child-banner, .stat, .dashboard-reassurance) {
+  background: var(--d-card) !important;
+  border: 1px solid var(--d-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+body .parent-space :is(.child-banner, .stat, .dashboard-reassurance) :is(p, small, span:not([class]), strong) {
+  color: var(--d-muted) !important;
+}
+
+/* Stats */
+body .parent-space .stat p {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+body .parent-space .stat strong {
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--d-text) !important;
+}
+body .parent-space .stat small {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Buttons and menu */
+body .parent-space :is(.button, .edit-child, .nav-item) {
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+}

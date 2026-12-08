@@ -11,6 +11,7 @@ import "../styles/refined.css";
 import "../styles/reference-design.css";
 import "../styles/type.css";
 import "../styles/dark.css";
+import "../styles/fonts.css";
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />

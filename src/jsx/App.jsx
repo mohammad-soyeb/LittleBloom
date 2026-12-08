@@ -18,6 +18,9 @@ import SettingsPage from "./pages/SettingsPage.jsx";
 import HelpPage from "./pages/HelpPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
+import ReportPage from "./pages/ReportPage.jsx";
+import { ParentGate, LockOnChild } from "./components/ParentLock.jsx";
+
 function PageNavigation() {
   const { pathname } = useLocation();
   useLayoutEffect(() => {
@@ -30,6 +33,7 @@ function PageNavigation() {
       "/learn": "Learning Adventures",
       "/practice": "Practice Adventures",
       "/settings": "Settings",
+      "/report": "Weekly Report",
       "/help": "A Little Help",
     };
     document.title = `LittleBloom · ${titles[pathname] || (pathname.startsWith("/learn/") ? "Learning" : pathname.startsWith("/practice/") ? "Practice" : pathname.startsWith("/activity/") ? "Practice Result" : pathname.startsWith("/progress/") ? "Subject Progress" : "Page Not Found")}`;
@@ -54,7 +58,8 @@ export default function App() {
       <LearningProvider>
         <PageNavigation />
         <Routes>
-          <Route element={<ParentLayout />}>
+          <Route element={<ParentGate><ParentLayout /></ParentGate>}>
+            <Route path="report" element={<ReportPage />} />
             <Route index element={<DashboardPage />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="progress/:skillId" element={<SkillProgressPage />} />
@@ -65,7 +70,7 @@ export default function App() {
             <Route path="help" element={<HelpPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
-          <Route element={<ChildLayout />}>
+          <Route element={<LockOnChild><ChildLayout /></LockOnChild>}>
             <Route path="learn" element={<ChildHomePage />} />
             <Route path="learn/:skillId" element={<LearningPage />} />
             <Route path="learn/:skillId/:lessonId" element={<LearningPage />} />

@@ -1,84 +1,76 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { SKILLS, skillSummary } from "../../model.js";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { SKILLS } from "../../model.js";
+import { catalogFor } from "../../data/curriculum.js";
 import { useLearning } from "../context/LearningContext.jsx";
-import { Icon, SubjectArt } from "./UI.jsx";
+import { SubjectArt } from "./UI.jsx";
+
+const TABS = [["en", "English"], ["bn", "বাংলা"]];
+
+function LessonList({ title, lessons, done }) {
+  if (!lessons.length) return null;
+  return (
+    <div>
+      <h4>{title} ({lessons.length})</h4>
+      <ul className={done ? "vp-done" : "vp-left"}>
+        {lessons.map((l) => (
+          <li key={l.id}>
+            <span aria-hidden="true">{done ? "✓" : "○"}</span> {l.title}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function SubjectProgress() {
-  const { state, sessions } = useLearning();
-  const navigate = useNavigate();
+  const { state, version } = useLearning();
+  const [tab, setTab] = useState(version);
+
+  const topics = SKILLS.filter((s) => s.version === tab).map((skill) => {
+    const lessons = catalogFor(skill.id);
+    const finished = state.completedLessons[skill.id];
+    return {
+      skill,
+      total: lessons.length,
+      learned: lessons.filter((l) => finished.includes(l.id)),
+      left: lessons.filter((l) => !finished.includes(l.id)),
+    };
+  });
+  const done = topics.reduce((n, t) => n + t.learned.length, 0);
+  const total = topics.reduce((n, t) => n + t.total, 0);
+
   return (
     <section id="learning" className="learning-section">
-      <div className="section-heading">
-        <div>
-          <h2>Progress by subject</h2>
-          <p>
-            All-time lesson progress and practice accuracy in your selected
-            period.
-          </p>
-        </div>
-        <button className="text-button" onClick={() => navigate("/help")}>
-          How progress works
-          <Icon name="help" size={15} />
-        </button>
+      <div className="vp-tabs" role="group" aria-label="Version">
+        {TABS.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={tab === id}
+            className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
+            {label}
+          </button>
+        ))}
       </div>
-      <div className="subject-grid">
-        {SKILLS.map((skill) => {
-          const summary = skillSummary(sessions, skill.id);
-          const count = state.completedLessons[skill.id].length;
-          return (
-            <article className="subject-card" key={skill.id}>
-              <div className="subject-card-top">
-                <SubjectArt skill={skill} />
-                <span
-                  className={`skill-status ${summary.sufficient && summary.accuracy < 70 ? "needs" : ""}`}
-                >
-                  {!summary.sufficient
-                    ? "Getting to know you"
-                    : summary.accuracy < 70
-                      ? "A little more practice"
-                      : summary.accuracy >= 85
-                        ? "Doing wonderfully"
-                        : "Growing confidence"}
-                </span>
+      <p className="vp-total">{done} learned · {total - done} remaining</p>
+
+      <div className="vp-list">
+        {topics.map(({ skill, total, learned, left }) => (
+          <details key={skill.id} className="vp-topic">
+            <summary className="vp-row">
+              <SubjectArt skill={skill} />
+              <div className="vp-info">
+                <strong>{skill.name}</strong>
+                <progress value={learned.length} max={total} aria-label={`${skill.name} lessons`} />
+                <small>{learned.length} learned · {left.length} remaining</small>
               </div>
-              <h3>{skill.label}</h3>
-              <p>{skill.note}</p>
-              <div className="progress-caption">
-                <span>Lessons explored</span>
-                <strong>
-                  {count}
-                  <span> / {skill.total}</span>
-                </strong>
-              </div>
-              <div
-                className={`progress-track ${skill.color}`}
-                role="progressbar"
-                aria-label={`${skill.label} lessons explored`}
-                aria-valuenow={count}
-                aria-valuemin={0}
-                aria-valuemax={skill.total}
-              >
-                <i style={{ width: `${(count / skill.total) * 100}%` }} />
-              </div>
-              <div className="subject-card-foot">
-                <span>
-                  <strong>
-                    {summary.accuracy == null ? "—" : `${summary.accuracy}%`}
-                  </strong>{" "}
-                  practice accuracy
-                </span>
-                <button
-                  className="round-arrow"
-                  aria-label={`View ${skill.label} details`}
-                  onClick={() => navigate(`/progress/${skill.id}`)}
-                >
-                  <Icon name="arrow" size={17} />
-                </button>
-              </div>
-            </article>
-          );
-        })}
+              <span className="vp-arrow" aria-hidden="true">›</span>
+            </summary>
+            <div className="vp-detail">
+              <LessonList title="শেখা হয়েছে / Learned" lessons={learned} done />
+              <LessonList title="বাকি / Remaining" lessons={left} />
+              <Link to={`/progress/${skill.id}`}>Practice details →</Link>
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );
