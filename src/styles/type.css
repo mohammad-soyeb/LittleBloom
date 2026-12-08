@@ -1,0 +1,53 @@
+/* Type scale: loaded last. !important is needed to beat older layers. */
+:root {
+  --font-body: 'Hind Siliguri', 'Segoe UI', sans-serif;
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+}
+body, button, input, select, textarea { font-family: var(--font-body); }
+h1, h2, h3, .brand { font-family: var(--font-display); letter-spacing: normal !important; }
+h1, h2, h3 { line-height: 1.35 !important; }
+
+/* Parent space: normal, compact */
+body .parent-space h1 { font-size: 1.5rem !important; }
+body .parent-space h2 { font-size: 1.125rem !important; }
+body .parent-space h3 { font-size: 1rem !important; }
+body .parent-space :is(p, td, li, .button, .nav-item) { font-size: 14px !important; }
+body .parent-space :is(small, th) { font-size: 12px !important; }
+
+/* Child space: larger */
+body .child-space h1 { font-size: clamp(28px, 4vw, 36px) !important; }
+body .child-space h2 { font-size: clamp(22px, 3vw, 26px) !important; }
+body .child-space h3 { font-size: clamp(19px, 2.5vw, 22px) !important; }
+body .child-space :is(p, li, .button, .child-tabs a, .back-button) { font-size: 18px !important; }
+body .child-space small { font-size: 15px !important; }
+
+@media (max-width: 760px) {
+  body .parent-space h1 { font-size: 1.375rem !important; }
+  /* keep the bottom tab bar labels small */
+  body .parent-space .sidebar .nav-item { font-size: 12px !important; }
+  body .child-space :is(p, li, .button, .child-tabs a, .back-button) { font-size: 16px !important; }
+}
+
+/* Topic cards: art | text | arrow, nothing overlaps */
+body .child-space .adventure-grid .adventure-card {
+  display: grid !important; grid-template-columns: 56px minmax(0, 1fr) 36px !important;
+  align-items: center !important; gap: 12px !important;
+  height: auto !important; padding: 14px !important;
+}
+body .child-space .adventure-card > * {
+  position: static !important; grid-area: auto !important; margin: 0 !important; transform: none !important;
+}
+body .child-space .adventure-card .subject-art {
+  width: 56px !important; height: 56px !important; display: grid !important; place-items: center !important;
+  font-size: 22px !important; line-height: 1.1 !important; text-align: center; letter-spacing: 0 !important;
+}
+body .child-space .adventure-text { min-width: 0; overflow-wrap: anywhere; }
+body .child-space .adventure-link {
+  width: 36px !important; height: 36px !important; display: grid !important; place-items: center !important;
+  border-radius: 50%; background: #2f6f63 !important; color: #fff !important; font-size: 0 !important;
+}
+body .child-space .adventure-link::before, body .child-space .adventure-link::after { content: none !important; }
+body .child-space .adventure-link svg {
+  display: block !important; width: 18px !important; height: 18px !important;
+  fill: none !important; stroke: currentColor !important; stroke-width: 2;
+}
