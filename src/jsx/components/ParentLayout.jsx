@@ -6,11 +6,14 @@ import { BloomMark, Icon } from "./UI.jsx";
 import AppFooter from "./AppFooter.jsx";
 import PageViewport from "./PageViewport.jsx";
 
+import LogoutButton from "./LogoutButton.jsx";
+
 const navigation = [
   { to: "/", icon: "grid", label: "Parent dashboard", short: "Home" },
   { to: "/progress", icon: "chart", label: "Learning progress", short: "Progress" },
   { to: "/insights", icon: "bulb", label: "Practice insights", short: "Insights" },
   { to: "/activity", icon: "clock", label: "Recent activity", short: "Activity" },
+  { to: "/report", icon: "calendar", label: "Weekly report", short: "Report" },
 ];
 
 export default function ParentLayout() {
@@ -108,6 +111,7 @@ export default function ParentLayout() {
           </div>
           <div className="topbar-right">
             <ThemeToggle />
+            <LogoutButton />
             <Link className="child-mode-link" to="/learn">
               <Icon name="book" size={15} />
               Child learning

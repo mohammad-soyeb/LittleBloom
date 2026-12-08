@@ -1,4 +1,5 @@
 import { loadDemo, migrateState } from "./store.js";
+import { uploadCloud } from "./cloud.js";
 const KEY = "littlebloom-profiles";
 export function loadProfiles() {
   try {
@@ -11,5 +12,6 @@ export function loadProfiles() {
   return { active: "c1", list: [{ id: "c1", state: loadDemo() }] };
 }
 export function saveProfiles(data) {
+  uploadCloud(data);
   try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch { return false; }
 }

@@ -1,0 +1,17 @@
+.lg { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.lg-side { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 40px; background: linear-gradient(150deg, #123c36, #2f7a6b); }
+body .lg-side * { color: #fff !important; margin: 0; }
+.lg-main { display: grid; place-items: center; padding: 24px; }
+.lg-card { display: grid; gap: 12px; width: min(380px, 100%); }
+.lg-card label { display: grid; gap: 6px; font-weight: 600; }
+.lg-card input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #b8c5c1; border-radius: 10px; font-size: 16px; }
+.lg-submit { padding: 12px; border: 0; border-radius: 10px; background: #2f6f63; color: #fff; font-weight: 700; cursor: pointer; }
+.lg-link { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; }
+.logout-btn { flex-shrink: 0; padding: 6px 10px; border: 1px solid #c9d3d0; border-radius: 8px; background: transparent; color: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+@media (max-width: 760px) {
+  .lg { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  body .parent-space .sidebar nav { display: flex !important; width: 100% !important; gap: 2px !important; }
+  body .parent-space .sidebar nav .nav-item { flex: 1 1 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; min-width: 0 !important; margin: 0 !important; padding: 6px 1px !important; font-size: 10px !important; }
+  body .parent-space .sidebar nav .nav-label * { font-size: 10px !important; }
+  body .parent-space .sidebar nav .nav-dot, body .parent-space .demo-badge, body .parent-space .child-mode-link { display: none !important; }
+}

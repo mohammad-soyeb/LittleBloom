@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 const url=import.meta.env.VITE_SUPABASE_URL;
 const publishableKey=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 // Auth is intentionally scheduled for the final project stage. The current screen uses explicit demo data.
-export const supabase=url && publishableKey ? createClient(url,publishableKey) : null;
+export const supabase=url && publishableKey ? createClient(url,publishableKey,{auth:{flowType:'pkce'}}) : null;
 export async function authorizedApi(path, options={}) {
   if(!supabase) throw new Error('Supabase configuration is required.');
   const {data:{session}}=await supabase.auth.getSession();

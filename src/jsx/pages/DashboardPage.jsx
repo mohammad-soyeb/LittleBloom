@@ -151,7 +151,7 @@ export default function DashboardPage() {
           }}
         />
       )}
-      <a className="button primary xp-report" href="#/report">Weekly report</a>
+      
     </>
   );
 }
